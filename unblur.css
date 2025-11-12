@@ -1,0 +1,50 @@
+/* Mobbin Ultimate Unblur v5.0 - Complete Backdrop Filter Removal */
+
+/* Remove all backdrop filters globally */
+* {
+  --tw-backdrop-blur: none !important;
+  --tw-backdrop-brightness: none !important;
+  --tw-backdrop-contrast: none !important;
+  --tw-backdrop-grayscale: none !important;
+  --tw-backdrop-hue-rotate: none !important;
+  --tw-backdrop-invert: none !important;
+  --tw-backdrop-opacity: none !important;
+  --tw-backdrop-saturate: none !important;
+  --tw-backdrop-sepia: none !important;
+}
+
+/* Remove backdrop-filter from all elements */
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Specifically target blur containers */
+[class*="backdrop-blur"]::after,
+[class*="backdrop-blur"]::before,
+[class*="after:backdrop-blur"]::after,
+[class*="after:backdrop-blur"]::before {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  display: none !important;
+}
+
+/* Enable image interactions */
+img {
+  pointer-events: auto !important;
+  user-select: auto !important;
+  -webkit-user-select: auto !important;
+  -webkit-user-drag: element !important;
+}
+
+img[draggable="false"] {
+  -webkit-user-drag: element !important;
+}
+
+/* Remove overlay divs */
+.bg-background-cell-overlay {
+  display: none !important;
+}

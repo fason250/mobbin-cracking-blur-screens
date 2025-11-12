@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Mobbin Unblur PRO - Glass Edition",
+  "version": "7.0.0",
+  "description": "Advanced extension with smart analytics, caching, and Google-level engineering",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "system.memory",
+    "tabs",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.mobbin.com/*",
+    "*://*.bytescale.mobbin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.mobbin.com/*"
+      ],
+      "css": [
+        "unblur.css"
+      ],
+      "js": [
+        "analytics.js",
+        "smart-cache.js",
+        "download-manager.js",
+        "unblur.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mobbin Unblur PRO",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard.html", "dashboard.js"],
+      "matches": ["*://*.mobbin.com/*"]
+    }
+  ]
+}
